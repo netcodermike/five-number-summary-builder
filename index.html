@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare two small samples on aligned box plots with selectable quartile rules and marked outliers.">
+  <title>Five Number Summary Builder</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="lab quartiles">
+  <div class="intro"><div><h1>Five Number Summary Builder</h1><p>Compare two small samples on aligned box plots with selectable quartile rules and marked outliers.</p></div><a href="https://github.com/netcodermike/five-number-summary-builder">Project source ↗</a></div>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="stage-title">
+      <h2 id="stage-title">Box plot comparison</h2>
+      <svg id="plot" class="plot" viewBox="0 0 600 360" role="img" aria-label="Two horizontal box plots on a shared numeric scale"></svg>
+      <dl id="stats" class="stats"></dl>
+      <div id="results"></div>
+      <p id="status" aria-live="polite"></p>
+    </section>
+    <section class="panel settings" aria-label="Experiment controls">
+      <h2>Controls</h2>
+      <label>Quartile rule<select id="rule"><option value="linear">Linear interpolation</option><option value="halves">Median of halves</option></select></label>
+        <label>Sample A<textarea id="a" rows="2" spellcheck="false">3, 5, 6, 7, 8, 9, 12</textarea></label>
+        <label>Sample B<textarea id="b" rows="2" spellcheck="false">5, 6, 8, 8, 9, 10, 21</textarea></label>
+        <label class="check"><input id="show-outliers" type="checkbox" checked> Show outliers</label>
+      <details><summary>How it works</summary><p>The box spans Q1 through Q3. The line marks the median. Whiskers reach the outermost observations within 1.5 times the interquartile range of the box. The table reports the observed minimum and maximum.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
