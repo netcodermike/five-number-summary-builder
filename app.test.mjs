@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readSample, summarize } from './app.mjs';
+import { readSample, summarize, plotScale } from './app.mjs';
 
 test('parses signed and fractional observations while rejecting malformed text', () => {
   assert.deepEqual(readSample(' 1.5, -.2\n +3e1 '), [1.5, -.2, 30]);
@@ -25,4 +25,16 @@ test('observed maximum is preserved even when the upper whisker stops before an 
 test('zero spread leaves coincident whiskers', () => {
   const { range, low, high, outliers } = summarize([3, 3, 3, 3], 'halves');
   assert.deepEqual([range, low, high, outliers], [0, 3, 3, []]);
+});
+
+test('rejects underflowed input and retains nonzero subnormal values', () => {
+  assert.throws(() => readSample('1e-400, 2, 3'), /too close to zero/);
+  assert.deepEqual(readSample('0e-400, 5e-324, 2'), [0, Number.MIN_VALUE, 2]);
+});
+
+test('the plot separates close values near one billion', () => {
+  const scale = plotScale(999999999.9, 1e9);
+  assert.equal(scale.offset, 999999999.9);
+  assert.ok(scale.fraction(1e9) - scale.fraction(999999999.9) > .8);
+  assert.equal(new Set(scale.ticks.map(x => Number(x.toPrecision(5)))).size, 6);
 });
